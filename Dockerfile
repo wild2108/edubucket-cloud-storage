@@ -19,4 +19,7 @@ ENV APACHE_DOCUMENT_ROOT=/var/www/html
 
 EXPOSE 80
 
-CMD ["bash", "-lc", "chown -R www-data:www-data /var/www/storage && apache2-foreground"]
+COPY start.sh /usr/local/bin/start.sh
+RUN chmod +x /usr/local/bin/start.sh
+
+CMD ["/usr/local/bin/start.sh"]
