@@ -1,2 +1,9 @@
-storage/buckets/*
-!storage/buckets/.gitkeep
+.env
+.env.*
+!.env.example
+
+/storage/buckets/*
+!/storage/buckets/.gitkeep
+
+.DS_Store
+Thumbs.db
