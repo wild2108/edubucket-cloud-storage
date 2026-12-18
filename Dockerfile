@@ -1,0 +1,9 @@
+FROM php:8.3-apache
+RUN a2enmod rewrite && docker-php-ext-install opcache
+WORKDIR /var/www/html
+COPY public/ /var/www/html/
+COPY storage/ /var/www/storage/
+RUN chown -R www-data:www-data /var/www/storage /var/www/html && chmod -R 775 /var/www/storage
+ENV APACHE_DOCUMENT_ROOT=/var/www/html
+EXPOSE 80
+CMD ["bash", "-lc", "chown -R www-data:www-data /var/www/storage && apache2-foreground"]

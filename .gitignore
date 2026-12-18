@@ -1,0 +1,2 @@
+storage/buckets/*
+!storage/buckets/.gitkeep
