@@ -1,22 +1,15 @@
 
-FROM php:8.3-apache
-
-# Pastikan hanya satu MPM Apache yang aktif
-RUN rm -f /etc/apache2/mods-enabled/mpm_*.load \
-          /etc/apache2/mods-enabled/mpm_*.conf \
-    && a2enmod mpm_prefork rewrite \
-    && docker-php-ext-install opcache
+FROM php:8.3-cli
 
 WORKDIR /var/www/html
 
 COPY public/ /var/www/html/
 COPY storage/ /var/www/storage/
 
-RUN chown -R www-data:www-data /var/www/storage /var/www/html \
+RUN mkdir -p /var/www/storage/buckets \
+    && chown -R www-data:www-data /var/www/storage \
     && chmod -R 775 /var/www/storage
 
-ENV APACHE_DOCUMENT_ROOT=/var/www/html
+EXPOSE 8080
 
-EXPOSE 80
-
-CMD ["bash", "-lc", "chown -R www-data:www-data /var/www/storage && apache2-foreground"]
+CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8080} -t /var/www/html"]
