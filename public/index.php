@@ -111,7 +111,15 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
         rmdir($base); flash("Bucket {$bucket} berhasil dihapus."); redirectTo();
     }
 }
-$buckets=array_values(array_filter(scandir($storage),fn($x)=>$x!=='.'&&$x!=='..'&&is_dir($storage.'/'.$x)));
+$buckets = array_values(array_filter(
+    scandir($storage),
+    fn($x) =>
+        $x !== '.' &&
+        $x !== '..' &&
+        $x !== 'lost+found' &&
+        is_dir($storage . '/' . $x)
+));
+
 sort($buckets);
 $selected=safeName($_GET['bucket']??''); if(!validBucket($selected,$storage)) $selected=$buckets[0]??'';
 $search=trim($_GET['q']??''); $files=[]; $searchResults=[]; $folders=[]; $total=0;
